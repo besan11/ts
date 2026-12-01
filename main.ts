@@ -58,7 +58,7 @@ const ex=(a,h)=>{const x=ns(a);if(isE(x))return x;let m=x.length?x[0]:0;for(cons
 const FN={
 SUM:a=>av(a,0),AVERAGE:a=>av(a,1),MIN:a=>ex(a,0),MAX:a=>ex(a,1),
 COUNT:a=>{let n=0;for(const q of a){const r=rc(q);if(r){for(const v of cs(r))if(typeof v=='number')n++;continue;}const v=ev(q);if(typeof v=='number')n++;else if(typeof v=='boolean')n++;else if(typeof v=='string'&&!isE(N(v)))n++;}return n;},
-IF:a=>{const c=B(ev(a[0]));if(isE(c))return c;return c?ev(a[1]):ev(a[2]);},
+IF:a=>{const c=B(ev(a[0]));if(isE(c))return c;return c?ev(a[1]):a.length===3?ev(a[2]):false;},
 VLOOKUP:a=>{const v=ev(a[0]);const q=rc(a[1]);const col=Z(a[2]);const ap=a.length===4?B(ev(a[3])):true;if(col>q[2]-q[0]+1)return E(R);const k=lk(v,cs(q,q[0]),ap?1:0);return k<0?E(A):gt(q[0]+col-1,q[1]+k);},
 INDEX:a=>{const q=rc(a[0]);let r=Z(a[1]);if(isE(r))return r;let c=1;if(a.length===3)c=Z(a[2]);if(r<1)return E(V);if(r>q[3]-q[1]+1)return E(R);return gt(q[0]+c-1,q[1]+r-1);},
 MATCH:a=>{const v=ev(a[0]);const q=rc(a[1]);let t=1;if(a.length===3)t=Math.sign(Z(a[2]));const k=lk(v,cs(q),t);return k<0?E(A):k+1;},
